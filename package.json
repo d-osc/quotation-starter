@@ -1,0 +1,34 @@
+{
+  "name": "quotation-starter",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "elit dev",
+    "build": "elit build",
+    "build:dev": "elit build-dev",
+    "build:preview": "elit build-preview",
+    "preview": "elit preview",
+    "mobile:init": "elit mobile init . --app-id com.elit.mobileexample --app-name ElitMobileExample --web-dir dist",
+    "mobile:sync": "elit mobile sync --cwd . --web-dir dist",
+    "mobile:doctor": "elit mobile doctor --cwd . --json",
+    "mobile:run:android": "elit mobile run android --cwd .",
+    "mobile:run:ios": "elit mobile run ios --cwd .",
+    "mobile:build:android": "elit mobile build android --cwd .",
+    "mobile:build:ios": "elit mobile build ios --cwd .",
+    "desktop:run": "elit desktop run",
+    "desktop:build": "elit desktop build",
+    "wapk:pack": "elit wapk pack",
+    "wapk:run": "elit wapk run ./quotation-starter.wapk",
+    "wapk:inspect": "elit wapk inspect ./quotation-starter.wapk",
+    "test": "elit test",
+    "test:watch": "elit test --watch",
+    "test:coverage": "elit test --coverage"
+  },
+  "dependencies": {
+    "@types/node": "^25.0.9",
+    "elit": "^3.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
