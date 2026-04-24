@@ -13,3 +13,4 @@ tsconfig.json
 screenshots
 .playwright-mcp
 .claude
+.git
