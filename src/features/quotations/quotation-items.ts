@@ -25,15 +25,15 @@ export function QuotationItems({ items }: QuotationItemsProps) {
     items.value = items.value.filter((i: QuotationItem) => i.id !== id)
   }
 
-  function updateItem(id: string, field: keyof QuotationItem, value: string | number) {
-    items.value = items.value.map((item: QuotationItem) => {
-      if (item.id !== id) return item
-      const updated = { ...item, [field]: value }
-      if (field === 'quantity' || field === 'unitPrice') {
-        updated.amount = calculateItemAmount(updated)
-      }
-      return updated
-    })
+  function updateField(id: string, field: 'description' | 'quantity' | 'unitPrice', value: string | number) {
+    const item = items.value.find((i: QuotationItem) => i.id === id)
+    if (!item) return
+    ;(item as any)[field] = value
+    if (field === 'quantity' || field === 'unitPrice') {
+      item.amount = calculateItemAmount(item)
+      const el = document.querySelector<HTMLElement>(`[data-amt="${id}"]`)
+      if (el) el.textContent = item.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })
+    }
   }
 
   return div([
@@ -53,7 +53,7 @@ export function QuotationItems({ items }: QuotationItemsProps) {
                 type: 'text',
                 placeholder: 'Item description',
                 value: item.description,
-                oninput: (e: Event) => updateItem(item.id, 'description', (e.target as HTMLInputElement).value),
+                oninput: (e: Event) => updateField(item.id, 'description', (e.target as HTMLInputElement).value),
               }),
             ]),
             td([
@@ -62,7 +62,7 @@ export function QuotationItems({ items }: QuotationItemsProps) {
                 min: '1',
                 value: String(item.quantity),
                 style: { textAlign: 'right' },
-                oninput: (e: Event) => updateItem(item.id, 'quantity', parseFloat((e.target as HTMLInputElement).value) || 0),
+                oninput: (e: Event) => updateField(item.id, 'quantity', parseFloat((e.target as HTMLInputElement).value) || 0),
               }),
             ]),
             td([
@@ -72,10 +72,10 @@ export function QuotationItems({ items }: QuotationItemsProps) {
                 step: '0.01',
                 value: String(item.unitPrice),
                 style: { textAlign: 'right' },
-                oninput: (e: Event) => updateItem(item.id, 'unitPrice', parseFloat((e.target as HTMLInputElement).value) || 0),
+                oninput: (e: Event) => updateField(item.id, 'unitPrice', parseFloat((e.target as HTMLInputElement).value) || 0),
               }),
             ]),
-            td({ style: { textAlign: 'right', fontWeight: '600', fontFamily: 'monospace', padding: '6px 10px' } }, [
+            td({ style: { textAlign: 'right', fontWeight: '600', fontFamily: 'monospace', padding: '6px 10px' }, 'data-amt': item.id } as any, [
               item.amount.toLocaleString('en-US', { minimumFractionDigits: 2 }),
             ]),
             td([
